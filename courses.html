@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses - Margdarsak</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================
+           MARGDARSAK — COURSES PAGE
+           Scoped to .mg-root — no conflict with styles.css
+        ============================================ */
+
+        .mg-root {
+            font-family: 'Inter', sans-serif;
+            color: #1a2940; background: #ffffff; line-height: 1.6;
+        }
+        .mg-root *, .mg-root *::before, .mg-root *::after {
+            box-sizing: border-box; margin: 0; padding: 0;
+        }
+        .mg-root {
+            --mg-navy:    #1a3a52;
+            --mg-gold:    #d4a574;
+            --mg-amber:   #f39c12;
+            --mg-dark:    #0d1e2e;
+            --mg-mid:     #2c3e50;
+            --mg-light:   #f4f7fa;
+            --mg-white:   #ffffff;
+            --mg-border:  #e2e8f0;
+            --mg-shadow:  0 4px 24px rgba(26,58,82,0.10);
+            --mg-shadow-lg: 0 16px 48px rgba(26,58,82,0.16);
+            --mg-transition: all 0.35s cubic-bezier(0.25,0.46,0.45,0.94);
+            --mg-radius: 10px;
+        }
+
+        /* ---- NAVBAR ---- */
+        .mg-nav {
+            position: sticky; top: 0; z-index: 1000;
+            background: rgba(255,255,255,0.97);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--mg-border);
+        }
+        .mg-nav__inner {
+            max-width: 1240px; margin: 0 auto; padding: 0 32px;
+            display: flex; justify-content: space-between; align-items: center; height: 72px;
+        }
+        .mg-nav__brand h1 {
+            font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 800;
+            color: var(--mg-navy); letter-spacing: 1.5px; line-height: 1.1;
+        }
+        .mg-nav__brand p {
+            font-size: 10px; font-weight: 500; color: var(--mg-gold);
+            letter-spacing: 1.8px; text-transform: uppercase; margin-top: 2px;
+        }
+        .mg-nav__links { display: flex; list-style: none; gap: 36px; align-items: center; }
+        .mg-nav__links a {
+            text-decoration: none; font-size: 14px; font-weight: 500;
+            color: var(--mg-mid); position: relative; transition: color 0.25s;
+        }
+        .mg-nav__links a::after {
+            content: ''; position: absolute; bottom: -4px; left: 0;
+            width: 0; height: 2px; background: var(--mg-gold); transition: width 0.25s ease;
+        }
+        .mg-nav__links a:hover, .mg-nav__links a.mg-active { color: var(--mg-navy); }
+        .mg-nav__links a:hover::after, .mg-nav__links a.mg-active::after { width: 100%; }
+        .mg-nav__cta {
+            background: var(--mg-navy); color: var(--mg-white) !important;
+            padding: 9px 22px; border-radius: 6px; font-weight: 600 !important;
+            transition: var(--mg-transition) !important;
+        }
+        .mg-nav__cta::after { display: none !important; }
+        .mg-nav__cta:hover { background: var(--mg-amber) !important; transform: translateY(-1px); }
+        .mg-nav__toggle { display: none; background: none; border: none; font-size: 24px; cursor: pointer; color: var(--mg-navy); }
+
+        /* ---- PAGE HERO ---- */
+        .mg-page-hero {
+            background: linear-gradient(135deg, var(--mg-dark) 0%, var(--mg-navy) 60%, #0f2a40 100%);
+            position: relative; overflow: hidden; padding: 90px 0 80px;
+        }
+        .mg-page-hero__grid {
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(212,165,116,0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(212,165,116,0.06) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+        .mg-page-hero__orb {
+            position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.14;
+        }
+        .mg-page-hero__orb--1 {
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, #d4a574, transparent);
+            top: -120px; right: -60px;
+        }
+        .mg-page-hero__orb--2 {
+            width: 280px; height: 280px;
+            background: radial-gradient(circle, #f39c12, transparent);
+            bottom: -60px; left: 8%;
+        }
+        .mg-page-hero__content {
+            position: relative; z-index: 2;
+            max-width: 1240px; margin: 0 auto; padding: 0 32px;
+        }
+        .mg-page-hero__eyebrow {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: rgba(212,165,116,0.12); border: 1px solid rgba(212,165,116,0.3);
+            color: var(--mg-gold); font-size: 11px; font-weight: 700;
+            letter-spacing: 2.5px; text-transform: uppercase;
+            padding: 7px 18px; border-radius: 100px; margin-bottom: 22px;
+        }
+        .mg-page-hero__eyebrow::before {
+            content: ''; width: 6px; height: 6px;
+            background: var(--mg-gold); border-radius: 50%;
+            animation: mg-pulse 2s ease-in-out infinite;
+        }
+        @keyframes mg-pulse {
+            0%,100% { opacity:1; transform:scale(1); }
+            50%      { opacity:0.4; transform:scale(0.7); }
+        }
+        .mg-page-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 4.5vw, 52px); font-weight: 800;
+            color: var(--mg-white); line-height: 1.15; margin-bottom: 18px;
+        }
+        .mg-page-hero h1 span { color: var(--mg-gold); }
+        .mg-page-hero p {
+            font-size: 17px; color: rgba(255,255,255,0.65);
+            max-width: 560px; line-height: 1.75; font-weight: 300;
+        }
+
+        /* ---- TAB FILTER ---- */
+        .mg-tabs {
+            display: flex; gap: 8px; justify-content: center;
+            margin-bottom: 52px; flex-wrap: wrap;
+        }
+        .mg-tab {
+            padding: 10px 26px; border-radius: 100px;
+            font-size: 14px; font-weight: 600; cursor: pointer;
+            border: 1.5px solid var(--mg-border);
+            background: var(--mg-white); color: var(--mg-mid);
+            transition: var(--mg-transition);
+        }
+        .mg-tab:hover { border-color: var(--mg-gold); color: var(--mg-navy); }
+        .mg-tab.mg-tab--active {
+            background: var(--mg-navy); color: var(--mg-white); border-color: var(--mg-navy);
+        }
+
+        /* ---- SHARED LAYOUT ---- */
+        .mg-section { padding: 96px 0; }
+        .mg-section--alt { background: var(--mg-light); }
+        .mg-wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+        .mg-section-label {
+            display: inline-block; font-size: 11px; font-weight: 700;
+            letter-spacing: 3px; text-transform: uppercase; color: var(--mg-gold); margin-bottom: 14px;
+        }
+        .mg-section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(26px, 3vw, 40px); font-weight: 800;
+            color: var(--mg-navy); line-height: 1.2; margin-bottom: 14px;
+        }
+        .mg-section-sub {
+            font-size: 16px; color: var(--mg-mid); opacity: 0.7;
+            max-width: 560px; line-height: 1.7; margin-bottom: 52px;
+        }
+        .mg-section-sub--center { margin: 0 auto 52px; text-align: center; }
+        .mg-section-header--center { text-align: center; }
+
+        /* ---- COURSE PANEL (shown/hidden by tabs) ---- */
+        .mg-panel { display: none; }
+        .mg-panel.mg-panel--active { display: block; }
+
+        /* ---- COURSE CATEGORY GRID ---- */
+        .mg-course-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+        }
+        .mg-course-card {
+            background: var(--mg-white); border-radius: 14px;
+            border: 1px solid var(--mg-border); padding: 28px 22px;
+            transition: var(--mg-transition); position: relative; overflow: hidden;
+        }
+        .mg-course-card::after {
+            content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+            height: 3px; background: linear-gradient(90deg, var(--mg-gold), var(--mg-amber));
+            transform: scaleX(0); transform-origin: left; transition: transform 0.35s ease;
+        }
+        .mg-course-card:hover {
+            border-color: transparent; box-shadow: var(--mg-shadow-lg); transform: translateY(-5px);
+        }
+        .mg-course-card:hover::after { transform: scaleX(1); }
+        .mg-course-card__icon { font-size: 30px; margin-bottom: 14px; display: block; }
+        .mg-course-card h3 {
+            font-size: 16px; font-weight: 700; color: var(--mg-navy); margin-bottom: 14px;
+        }
+        .mg-course-card ul { list-style: none; }
+        .mg-course-card li {
+            font-size: 13px; color: var(--mg-mid); opacity: 0.75;
+            padding: 5px 0; border-bottom: 1px solid var(--mg-border);
+            display: flex; align-items: center; gap: 7px;
+        }
+        .mg-course-card li:last-child { border-bottom: none; }
+        .mg-course-card li::before {
+            content: ''; width: 5px; height: 5px; border-radius: 50%;
+            background: var(--mg-gold); flex-shrink: 0;
+        }
+
+        /* ---- MBBS GRID ---- */
+        .mg-mbbs-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+        }
+        .mg-mbbs-card {
+            background: var(--mg-navy); color: var(--mg-white);
+            border-radius: 14px; padding: 36px 28px;
+            transition: var(--mg-transition); position: relative; overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .mg-mbbs-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, var(--mg-gold), var(--mg-amber));
+        }
+        .mg-mbbs-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 48px rgba(26,58,82,0.3);
+            border-color: var(--mg-gold);
+        }
+        .mg-mbbs-card h3 {
+            font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700;
+            margin-bottom: 14px;
+        }
+        .mg-mbbs-card p {
+            font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.65; margin-bottom: 24px;
+        }
+        .mg-mbbs-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: 13px; font-weight: 600; color: var(--mg-gold);
+            text-decoration: none; transition: gap 0.2s ease;
+        }
+        .mg-mbbs-link:hover { gap: 10px; color: var(--mg-amber); }
+
+        /* ---- SPECIALIZATIONS ---- */
+        .mg-spec-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+        }
+        .mg-spec {
+            background: var(--mg-white); border-radius: 12px;
+            border: 1px solid var(--mg-border); padding: 24px 22px;
+            transition: var(--mg-transition);
+            display: flex; align-items: flex-start; gap: 14px;
+        }
+        .mg-spec:hover {
+            border-color: var(--mg-gold); box-shadow: var(--mg-shadow); transform: translateY(-3px);
+        }
+        .mg-spec__dot {
+            width: 10px; height: 10px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--mg-gold), var(--mg-amber));
+            flex-shrink: 0; margin-top: 5px;
+        }
+        .mg-spec h4 { font-size: 15px; font-weight: 700; color: var(--mg-navy); margin-bottom: 5px; }
+        .mg-spec p  { font-size: 13px; color: var(--mg-mid); opacity: 0.65; line-height: 1.5; }
+
+        /* ---- CTA BANNER ---- */
+        .mg-cta {
+            background: linear-gradient(135deg, var(--mg-navy) 0%, var(--mg-dark) 100%);
+            padding: 96px 0; text-align: center; position: relative; overflow: hidden;
+        }
+        .mg-cta::before {
+            content: ''; position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(212,165,116,0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(212,165,116,0.05) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+        .mg-cta__inner { position: relative; z-index: 2; }
+        .mg-cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 44px); font-weight: 800;
+            color: var(--mg-white); margin-bottom: 14px;
+        }
+        .mg-cta p { font-size: 17px; color: rgba(255,255,255,0.65); margin-bottom: 40px; font-weight: 300; }
+        .mg-btn-primary {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--mg-gold); color: var(--mg-white);
+            padding: 15px 36px; border-radius: var(--mg-radius);
+            font-size: 15px; font-weight: 600; text-decoration: none;
+            transition: var(--mg-transition);
+        }
+        .mg-btn-primary:hover {
+            background: var(--mg-amber); transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(212,165,116,0.4);
+        }
+
+        /* ---- FOOTER ---- */
+        .mg-footer { background: var(--mg-dark); color: var(--mg-white); }
+        .mg-footer__main {
+            max-width: 1240px; margin: 0 auto; padding: 72px 32px 48px;
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px;
+        }
+        .mg-footer__section h4 {
+            font-size: 13px; font-weight: 700; letter-spacing: 2px;
+            text-transform: uppercase; color: var(--mg-gold); margin-bottom: 20px;
+        }
+        .mg-footer__section p,
+        .mg-footer__section li {
+            font-size: 14px; color: rgba(255,255,255,0.58);
+            line-height: 1.6; margin-bottom: 8px; list-style: none;
+        }
+        .mg-footer__section a { color: rgba(255,255,255,0.58); text-decoration: none; transition: color 0.2s; }
+        .mg-footer__section a:hover { color: var(--mg-gold); }
+        .mg-footer__bottom {
+            border-top: 1px solid rgba(255,255,255,0.07);
+            padding: 20px 32px; max-width: 1240px; margin: 0 auto;
+            font-size: 13px; color: rgba(255,255,255,0.3); text-align: center;
+        }
+
+        /* ---- SCROLL REVEAL ---- */
+        .mg-reveal {
+            opacity: 0; transform: translateY(36px);
+            transition: opacity 0.7s cubic-bezier(0.25,0.46,0.45,0.94),
+                        transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+        }
+        .mg-reveal.mg-visible { opacity: 1; transform: translateY(0); }
+        .mg-reveal--d1 { transition-delay: 0.1s; }
+        .mg-reveal--d2 { transition-delay: 0.2s; }
+        .mg-reveal--d3 { transition-delay: 0.3s; }
+        .mg-reveal--d4 { transition-delay: 0.4s; }
+        .mg-reveal--d5 { transition-delay: 0.5s; }
+        .mg-reveal--d6 { transition-delay: 0.6s; }
+        .mg-reveal--d7 { transition-delay: 0.7s; }
+        .mg-reveal--d8 { transition-delay: 0.8s; }
+
+        /* ---- RESPONSIVE ---- */
+        @media (max-width: 1024px) {
+            .mg-course-grid { grid-template-columns: repeat(3, 1fr); }
+            .mg-mbbs-grid   { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .mg-nav__links { display: none; }
+            .mg-nav__toggle { display: block; }
+            .mg-section { padding: 64px 0; }
+            .mg-course-grid { grid-template-columns: repeat(2, 1fr); }
+            .mg-mbbs-grid   { grid-template-columns: 1fr; }
+            .mg-spec-grid   { grid-template-columns: repeat(2, 1fr); }
+            .mg-footer__main { grid-template-columns: 1fr 1fr; gap: 32px; }
+        }
+        @media (max-width: 480px) {
+            .mg-wrap { padding: 0 20px; }
+            .mg-nav__inner { padding: 0 20px; }
+            .mg-page-hero__content { padding: 0 20px; }
+            .mg-course-grid { grid-template-columns: 1fr; }
+            .mg-spec-grid   { grid-template-columns: 1fr; }
+            .mg-footer__main { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="mg-root">
+
+    <!-- NAVBAR -->
+    <nav class="mg-nav">
+        <div class="mg-nav__inner">
+            <div class="mg-nav__brand">
+                <h1>MARGDARSAK</h1>
+                <p>Global Education &amp; Career Guidance</p>
+            </div>
+            <ul class="mg-nav__links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="courses.html" class="mg-active">Courses</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="index.html#mg-contact" class="mg-nav__cta">Get Guidance</a></li>
+            </ul>
+            <button class="mg-nav__toggle" aria-label="Menu">☰</button>
+        </div>
+    </nav>
+
+    <!-- PAGE HERO -->
+    <section class="mg-page-hero">
+        <div class="mg-page-hero__grid"></div>
+        <div class="mg-page-hero__orb mg-page-hero__orb--1"></div>
+        <div class="mg-page-hero__orb mg-page-hero__orb--2"></div>
+        <div class="mg-page-hero__content">
+            <div class="mg-page-hero__eyebrow">Course Offerings</div>
+            <h1>Explore Our<br><span>Course Catalog</span></h1>
+            <p>Comprehensive education programs for every career aspiration — from UG to PG, and MBBS in India and abroad.</p>
+        </div>
+    </section>
+
+    <!-- COURSES SECTION WITH TABS -->
+    <section class="mg-section">
+        <div class="mg-wrap">
+
+            <!-- Tab Buttons -->
+            <div class="mg-tabs mg-reveal">
+                <button class="mg-tab mg-tab--active" data-tab="ug">Undergraduate (UG)</button>
+                <button class="mg-tab" data-tab="pg">Postgraduate (PG)</button>
+                <button class="mg-tab" data-tab="mbbs">MBBS Programs</button>
+            </div>
+
+            <!-- UG Panel -->
+            <div class="mg-panel mg-panel--active" id="mg-panel-ug">
+                <div class="mg-section-header--center mg-reveal" style="margin-bottom:40px">
+                    <span class="mg-section-label">Undergraduate</span>
+                    <h2 class="mg-section-title">UG Course Offerings</h2>
+                    <p class="mg-section-sub mg-section-sub--center">Build the future you deserve with quality undergraduate education across all streams.</p>
+                </div>
+                <div class="mg-course-grid">
+                    <div class="mg-course-card mg-reveal mg-reveal--d1">
+                        <span class="mg-course-card__icon">⚙️</span>
+                        <h3>Engineering & Technology</h3>
+                        <ul>
+                            <li>B.Tech (All Branches)</li>
+                            <li>B.Arch</li>
+                            <li>B.Des</li>
+                        </ul>
+                    </div>
+                    <div class="mg-course-card mg-reveal mg-reveal--d2">
+                        <span class="mg-course-card__icon">💼</span>
+                        <h3>Management</h3>
+                        <ul>
+                            <li>BBA</li>
+                            <li>BMS</li>
+                            <li>B.Com (Hons.)</li>
+                            <li>BA (Hons.) Business Economics</li>
+                        </ul>
+                    </div>
+                    <div class="mg-course-card mg-reveal mg-reveal--d3">
+                        <span class="mg-course-card__icon">📊</span>
+                        <h3>Commerce</h3>
+                        <ul>
+                            <li>B.Com</li>
+                            <li>B.Com (Hons.)</li>
+                            <li>BAF</li>
+                            <li>BBM</li>
+                        </ul>
+                    </div>
+                    <div class="mg-course-card mg-reveal mg-reveal--d4">
+                        <span class="mg-course-card__icon">🔬</span>
+                        <h3>Science</h3>
+                        <ul>
+                            <li>B.Sc (All Streams)</li>
+                            <li>PCM, PCB, CDE</li>
+                            <li>Data Science, etc.</li>
+                            <li>B.Sc IT</li>
+                        </ul>
+                    </div>
+                    <div class="mg-course-card mg-reveal mg-reveal--d1">
+                        <span class="mg-course-card__icon">🎨</span>
+                        <h3>Arts & Humanities</h3>
+                        <ul>
+                            <li>BA (All Subjects)</li>
+                            <li>Integrated BA + MA</li>
+                            <li>Liberal Arts</li>
+                        </ul>
+                    </div>
+                    <div class="mg-course-card mg-reveal mg-reveal--d2">
+                        <span class="mg-course-card__icon">⚖️</span>
+                        <h3>Law</h3>
+                        <ul>
+                            <li>BA LLB</li>
+                            <li>BBA LLB</li>
+                        </ul>
+                    </div>
+                    <div class="mg-course-card mg-reveal mg-reveal--d3">
+                        <span class="mg-course-card__icon">💊</span>
+                        <h3>Pharmacy</h3>
+                        <ul>
+                            <li>B.Pharm</li>
+                            <li>D.Pharm</li>
+                        </ul>
+                    </div>
+                    <div class="mg-course-card mg-reveal mg-reveal--d4">
+                        <span class="mg-course-card__icon">🌾</span>
+                        <h3>Agriculture & Allied</h3>
+                        <ul>
+                            <li>B.Sc Agriculture</li>
+                            <li>B.Sc Horticulture</li>
+                            <li>B.Sc Dairy Science</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PG Panel -->
+            <div class="mg-panel" id="mg-panel-pg">
+                <div class="mg-section-header--center" style="margin-bottom:40px">
+                    <span class="mg-section-label">Postgraduate</span>
+                    <h2 class="mg-section-title">PG Course Offerings</h2>
+                    <p class="mg-section-sub mg-section-sub--center">Advance your career with specialized postgraduate programs from premier institutions.</p>
+                </div>
+                <div class="mg-course-grid">
+                    <div class="mg-course-card">
+                        <span class="mg-course-card__icon">⚙️</span>
+                        <h3>Engineering & Technology</h3>
+                        <ul>
+                            <li>M.Tech (All Branches)</li>
+                            <li>M.E</li>
+                            <li>M.Arch</li>
+                            <li>M.Des</li>
+                        </ul>
+                    </div>
+                    <div class="mg-course-card">
+                        <span class="mg-course-card__icon">💼</span>
+                        <h3>Management</h3>
+                        <ul>
+                            <li>MBA</li>
+                            <li>PGDM</li>
+                            <li>MMS</li>
+                        </ul>
+                    </div>
+                    <div class="mg-course-card">
+                        <span class="mg-course-card__icon">📊</span>
+                        <h3>Commerce</h3>
+                        <ul>
+                            <li>M.Com</li>
+                            <li>M.Com (Hons.)</li>
+                            <li>MBM</li>
+                        </ul>
+                    </div>
+                    <div class="mg-course-card">
+                        <span class="mg-course-card__icon">🔬</span>
+                        <h3>Science</h3>
+                        <ul>
+                            <li>M.Sc (All Streams)</li>
+                            <li>Physics, Chemistry</li>
+                            <li>Mathematics</li>
+                            <li>Biotechnology, etc.</li>
+                        </ul>
+                    </div>
+                    <div class="mg-course-card">
+                        <span class="mg-course-card__icon">🎨</span>
+                        <h3>Arts & Humanities</h3>
+                        <ul>
+                            <li>MA (All Subjects)</li>
+                            <li>Specialized Masters</li>
+                            <li>Research Programs</li>
+                        </ul>
+                    </div>
+                    <div class="mg-course-card">
+                        <span class="mg-course-card__icon">⚖️</span>
+                        <h3>Law</h3>
+                        <ul>
+                            <li>LLM</li>
+                            <li>Specialized LLM</li>
+                            <li>M.Sc (Law) + Tech</li>
+                        </ul>
+                    </div>
+                    <div class="mg-course-card">
+                        <span class="mg-course-card__icon">💊</span>
+                        <h3>Pharmacy</h3>
+                        <ul>
+                            <li>M.Pharm</li>
+                            <li>MBA (Pharma)</li>
+                            <li>M.Sc (Pharma)</li>
+                        </ul>
+                    </div>
+                    <div class="mg-course-card">
+                        <span class="mg-course-card__icon">🌾</span>
+                        <h3>Agriculture & Allied</h3>
+                        <ul>
+                            <li>M.Sc Agriculture</li>
+                            <li>M.Sc Horticulture</li>
+                            <li>Hotel Management</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MBBS Panel -->
+            <div class="mg-panel" id="mg-panel-mbbs">
+                <div class="mg-section-header--center" style="margin-bottom:40px">
+                    <span class="mg-section-label">Medical</span>
+                    <h2 class="mg-section-title">MBBS Programs</h2>
+                    <p class="mg-section-sub mg-section-sub--center">Pursue your medical degree in India and abroad at NMC-approved universities.</p>
+                </div>
+                <div class="mg-mbbs-grid">
+                    <div class="mg-mbbs-card">
+                        <h3>🇮🇳 MBBS in India</h3>
+                        <p>Pursue your medical degree at India's premier medical institutions through NEET qualification and expert guidance.</p>
+                        <a href="index.html#mg-contact" class="mg-mbbs-link">Get Guided Today →</a>
+                    </div>
+                    <div class="mg-mbbs-card">
+                        <h3>🇷🇺 MBBS in Russia</h3>
+                        <p>World-class medical education with modern facilities, practical training, and internationally recognized degrees.</p>
+                        <a href="index.html#mg-contact" class="mg-mbbs-link">Explore Russia →</a>
+                    </div>
+                    <div class="mg-mbbs-card">
+                        <h3>🇬🇪 MBBS in Georgia</h3>
+                        <p>High-quality medical programs with English medium instruction, affordable costs, and excellent clinical exposure.</p>
+                        <a href="index.html#mg-contact" class="mg-mbbs-link">Explore Georgia →</a>
+                    </div>
+                    <div class="mg-mbbs-card">
+                        <h3>🇺🇿 MBBS in Uzbekistan</h3>
+                        <p>Comprehensive medical education with hands-on hospital experience and strong faculty support throughout.</p>
+                        <a href="index.html#mg-contact" class="mg-mbbs-link">Explore Uzbekistan →</a>
+                    </div>
+                    <div class="mg-mbbs-card">
+                        <h3>🇰🇬 MBBS in Kyrgyzstan</h3>
+                        <p>Quality medical programs with a strong focus on clinical practice and research opportunities.</p>
+                        <a href="index.html#mg-contact" class="mg-mbbs-link">Explore Kyrgyzstan →</a>
+                    </div>
+                    <div class="mg-mbbs-card">
+                        <h3>🇰🇿 MBBS in Kazakhstan</h3>
+                        <p>Modern medical education meeting international standards with advanced research and laboratory facilities.</p>
+                        <a href="index.html#mg-contact" class="mg-mbbs-link">Explore Kazakhstan →</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SPECIALIZATIONS -->
+    <section class="mg-section mg-section--alt">
+        <div class="mg-wrap">
+            <div class="mg-section-header--center mg-reveal">
+                <span class="mg-section-label">Trending</span>
+                <h2 class="mg-section-title">Popular Specializations</h2>
+                <p class="mg-section-sub mg-section-sub--center">High-demand fields that are shaping the future of work — choose your path to expertise.</p>
+            </div>
+            <div class="mg-spec-grid">
+                <div class="mg-spec mg-reveal mg-reveal--d1">
+                    <div class="mg-spec__dot"></div>
+                    <div>
+                        <h4>Data Science & AI</h4>
+                        <p>Machine Learning, Big Data, Artificial Intelligence</p>
+                    </div>
+                </div>
+                <div class="mg-spec mg-reveal mg-reveal--d2">
+                    <div class="mg-spec__dot"></div>
+                    <div>
+                        <h4>Finance & Economics</h4>
+                        <p>Investment Banking, Financial Analysis, Economics</p>
+                    </div>
+                </div>
+                <div class="mg-spec mg-reveal mg-reveal--d3">
+                    <div class="mg-spec__dot"></div>
+                    <div>
+                        <h4>Digital Marketing</h4>
+                        <p>SEO, Social Media, Brand Management</p>
+                    </div>
+                </div>
+                <div class="mg-spec mg-reveal mg-reveal--d1">
+                    <div class="mg-spec__dot"></div>
+                    <div>
+                        <h4>Biotechnology</h4>
+                        <p>Genetic Engineering, Medical Research</p>
+                    </div>
+                </div>
+                <div class="mg-spec mg-reveal mg-reveal--d2">
+                    <div class="mg-spec__dot"></div>
+                    <div>
+                        <h4>Cybersecurity</h4>
+                        <p>Network Security, Cloud Computing</p>
+                    </div>
+                </div>
+                <div class="mg-spec mg-reveal mg-reveal--d3">
+                    <div class="mg-spec__dot"></div>
+                    <div>
+                        <h4>Supply Chain</h4>
+                        <p>Logistics, Operations Management</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="mg-cta">
+        <div class="mg-wrap">
+            <div class="mg-cta__inner mg-reveal">
+                <h2>Confused About Which Course to Choose?</h2>
+                <p>Our expert counselors will help you find the perfect course match for your profile.</p>
+                <a href="index.html#mg-contact" class="mg-btn-primary">Get Expert Guidance Now →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="mg-footer">
+        <div class="mg-footer__main">
+            <div class="mg-footer__section">
+                <h4>Contact Us</h4>
+                <p>📱 +91-8850561677</p>
+                <p>📱 +91-9336373529</p>
+                <p>📧 margdarsakeducation@gmail.com</p>
+            </div>
+            <div class="mg-footer__section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </div>
+            <div class="mg-footer__section">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Career Counseling</a></li>
+                    <li><a href="#">Visa Support</a></li>
+                    <li><a href="#">Scholarship Guidance</a></li>
+                    <li><a href="#">Interview Prep</a></li>
+                </ul>
+            </div>
+            <div class="mg-footer__section">
+                <h4>Follow Us</h4>
+                <p>Connect with us on social media for updates and tips on education abroad.</p>
+            </div>
+        </div>
+        <div class="mg-footer__bottom">
+            <p>&copy; 2024 Margdarsak. All rights reserved. | Your Dream. Our Guidance. Your Success.</p>
+        </div>
+    </footer>
+
+</div><!-- /.mg-root -->
+
+<script>
+/* ---- TAB SWITCHER ---- */
+const tabs   = document.querySelectorAll('.mg-tab');
+const panels = document.querySelectorAll('.mg-panel');
+
+tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('mg-tab--active'));
+        panels.forEach(p => p.classList.remove('mg-panel--active'));
+        tab.classList.add('mg-tab--active');
+        document.getElementById('mg-panel-' + tab.dataset.tab).classList.add('mg-panel--active');
+
+        // Re-trigger reveal for newly visible cards
+        document.querySelectorAll('.mg-panel--active .mg-reveal').forEach(el => {
+            el.classList.remove('mg-visible');
+            setTimeout(() => ro.observe(el), 10);
+        });
+    });
+});
+
+/* ---- SCROLL REVEAL ---- */
+const ro = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('mg-visible'); ro.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.mg-reveal').forEach(el => ro.observe(el));
+
+/* ---- MOBILE NAV ---- */
+const toggle = document.querySelector('.mg-nav__toggle');
+const links  = document.querySelector('.mg-nav__links');
+if (toggle && links) {
+    toggle.addEventListener('click', () => {
+        const open = links.style.display === 'flex';
+        links.style.cssText = open ? '' : 'display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:#fff;padding:20px 32px;box-shadow:0 8px 24px rgba(0,0,0,0.1);gap:16px;z-index:999;';
+    });
+}
+</script>
+</body>
+</html>

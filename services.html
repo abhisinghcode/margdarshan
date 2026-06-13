@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - Margdarsak</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================
+           MARGDARSAK — SERVICES PAGE
+           Scoped to .mg-root — no conflict with styles.css
+        ============================================ */
+
+        .mg-root {
+            font-family: 'Inter', sans-serif;
+            color: #1a2940;
+            background: #ffffff;
+            line-height: 1.6;
+        }
+        .mg-root *, .mg-root *::before, .mg-root *::after {
+            box-sizing: border-box; margin: 0; padding: 0;
+        }
+        .mg-root {
+            --mg-navy:    #1a3a52;
+            --mg-gold:    #d4a574;
+            --mg-amber:   #f39c12;
+            --mg-dark:    #0d1e2e;
+            --mg-mid:     #2c3e50;
+            --mg-light:   #f4f7fa;
+            --mg-white:   #ffffff;
+            --mg-border:  #e2e8f0;
+            --mg-shadow:  0 4px 24px rgba(26,58,82,0.10);
+            --mg-shadow-lg: 0 16px 48px rgba(26,58,82,0.16);
+            --mg-transition: all 0.35s cubic-bezier(0.25,0.46,0.45,0.94);
+            --mg-radius: 10px;
+        }
+
+        /* ---- NAVBAR ---- */
+        .mg-nav {
+            position: sticky; top: 0; z-index: 1000;
+            background: rgba(255,255,255,0.97);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--mg-border);
+        }
+        .mg-nav__inner {
+            max-width: 1240px; margin: 0 auto; padding: 0 32px;
+            display: flex; justify-content: space-between; align-items: center; height: 72px;
+        }
+        .mg-nav__brand h1 {
+            font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 800;
+            color: var(--mg-navy); letter-spacing: 1.5px; line-height: 1.1;
+        }
+        .mg-nav__brand p {
+            font-size: 10px; font-weight: 500; color: var(--mg-gold);
+            letter-spacing: 1.8px; text-transform: uppercase; margin-top: 2px;
+        }
+        .mg-nav__links {
+            display: flex; list-style: none; gap: 36px; align-items: center;
+        }
+        .mg-nav__links a {
+            text-decoration: none; font-size: 14px; font-weight: 500;
+            color: var(--mg-mid); letter-spacing: 0.3px; position: relative; transition: color 0.25s;
+        }
+        .mg-nav__links a::after {
+            content: ''; position: absolute; bottom: -4px; left: 0;
+            width: 0; height: 2px; background: var(--mg-gold); transition: width 0.25s ease;
+        }
+        .mg-nav__links a:hover, .mg-nav__links a.mg-active { color: var(--mg-navy); }
+        .mg-nav__links a:hover::after, .mg-nav__links a.mg-active::after { width: 100%; }
+        .mg-nav__cta {
+            background: var(--mg-navy); color: var(--mg-white) !important;
+            padding: 9px 22px; border-radius: 6px; font-weight: 600 !important;
+            transition: var(--mg-transition) !important;
+        }
+        .mg-nav__cta::after { display: none !important; }
+        .mg-nav__cta:hover { background: var(--mg-amber) !important; transform: translateY(-1px); }
+        .mg-nav__toggle {
+            display: none; background: none; border: none;
+            font-size: 24px; cursor: pointer; color: var(--mg-navy);
+        }
+
+        /* ---- PAGE HERO ---- */
+        .mg-page-hero {
+            background: linear-gradient(135deg, var(--mg-dark) 0%, var(--mg-navy) 60%, #0f2a40 100%);
+            position: relative; overflow: hidden; padding: 90px 0 80px;
+        }
+        .mg-page-hero__grid {
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(212,165,116,0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(212,165,116,0.06) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+        .mg-page-hero__orb {
+            position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.14;
+        }
+        .mg-page-hero__orb--1 {
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, #d4a574, transparent);
+            top: -120px; right: -60px;
+        }
+        .mg-page-hero__orb--2 {
+            width: 280px; height: 280px;
+            background: radial-gradient(circle, #f39c12, transparent);
+            bottom: -60px; left: 8%;
+        }
+        .mg-page-hero__content {
+            position: relative; z-index: 2;
+            max-width: 1240px; margin: 0 auto; padding: 0 32px;
+        }
+        .mg-page-hero__eyebrow {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: rgba(212,165,116,0.12); border: 1px solid rgba(212,165,116,0.3);
+            color: var(--mg-gold); font-size: 11px; font-weight: 700;
+            letter-spacing: 2.5px; text-transform: uppercase;
+            padding: 7px 18px; border-radius: 100px; margin-bottom: 22px;
+        }
+        .mg-page-hero__eyebrow::before {
+            content: ''; width: 6px; height: 6px;
+            background: var(--mg-gold); border-radius: 50%;
+            animation: mg-pulse 2s ease-in-out infinite;
+        }
+        @keyframes mg-pulse {
+            0%,100% { opacity:1; transform:scale(1); }
+            50%      { opacity:0.4; transform:scale(0.7); }
+        }
+        .mg-page-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 4.5vw, 52px); font-weight: 800;
+            color: var(--mg-white); line-height: 1.15; margin-bottom: 18px;
+        }
+        .mg-page-hero h1 span { color: var(--mg-gold); }
+        .mg-page-hero p {
+            font-size: 17px; color: rgba(255,255,255,0.65);
+            max-width: 560px; line-height: 1.75; font-weight: 300;
+        }
+
+        /* ---- SHARED SECTION LAYOUT ---- */
+        .mg-section { padding: 96px 0; }
+        .mg-section--alt { background: var(--mg-light); }
+        .mg-wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+        .mg-section-label {
+            display: inline-block; font-size: 11px; font-weight: 700;
+            letter-spacing: 3px; text-transform: uppercase;
+            color: var(--mg-gold); margin-bottom: 14px;
+        }
+        .mg-section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(26px, 3vw, 40px); font-weight: 800;
+            color: var(--mg-navy); line-height: 1.2; margin-bottom: 14px;
+        }
+        .mg-section-sub {
+            font-size: 16px; color: var(--mg-mid); opacity: 0.7;
+            max-width: 560px; line-height: 1.7; margin-bottom: 56px;
+        }
+        .mg-section-sub--center { margin: 0 auto 56px; text-align: center; }
+        .mg-section-header--center { text-align: center; }
+
+        /* ---- SERVICE CARDS GRID ---- */
+        .mg-svc-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+        .mg-svc-card {
+            background: var(--mg-white); border-radius: 14px;
+            border: 1px solid var(--mg-border); padding: 36px 32px;
+            transition: var(--mg-transition); position: relative; overflow: hidden;
+        }
+        .mg-svc-card::before {
+            content: ''; position: absolute; top: 0; left: 0;
+            width: 100%; height: 3px;
+            background: linear-gradient(90deg, var(--mg-gold), var(--mg-amber));
+            transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease;
+        }
+        .mg-svc-card:hover {
+            border-color: transparent; box-shadow: var(--mg-shadow-lg); transform: translateY(-5px);
+        }
+        .mg-svc-card:hover::before { transform: scaleX(1); }
+        .mg-svc-card__icon {
+            font-size: 36px; margin-bottom: 18px; display: block;
+        }
+        .mg-svc-card h3 {
+            font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700;
+            color: var(--mg-navy); margin-bottom: 12px;
+        }
+        .mg-svc-card__desc {
+            font-size: 14px; color: var(--mg-mid); opacity: 0.75;
+            line-height: 1.7; margin-bottom: 22px;
+        }
+        .mg-svc-card__list {
+            list-style: none; display: grid;
+            grid-template-columns: 1fr 1fr; gap: 8px 12px;
+        }
+        .mg-svc-card__list li {
+            font-size: 13px; color: var(--mg-mid); opacity: 0.8;
+            display: flex; align-items: flex-start; gap: 7px; line-height: 1.4;
+        }
+        .mg-svc-card__list li::before {
+            content: '✓'; color: var(--mg-gold); font-weight: 700;
+            font-size: 12px; flex-shrink: 0; margin-top: 1px;
+        }
+
+        /* ---- DESTINATIONS GRID ---- */
+        .mg-dest-grid-2 {
+            display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px;
+        }
+        .mg-dest-2 {
+            background: var(--mg-navy); color: var(--mg-white);
+            border-radius: 12px; padding: 28px 16px; text-align: center;
+            cursor: pointer; transition: var(--mg-transition);
+            border: 1px solid rgba(255,255,255,0.05); position: relative; overflow: hidden;
+        }
+        .mg-dest-2::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(212,165,116,0.15), transparent);
+            opacity: 0; transition: opacity 0.35s;
+        }
+        .mg-dest-2:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(26,58,82,0.25); border-color: var(--mg-gold); }
+        .mg-dest-2:hover::before { opacity: 1; }
+        .mg-dest-2__flag { font-size: 28px; margin-bottom: 10px; display: block; }
+        .mg-dest-2__name { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+        .mg-dest-2__desc { font-size: 11px; opacity: 0.6; line-height: 1.4; }
+
+        /* ---- PROCESS STEPS ---- */
+        .mg-process {
+            display: grid; grid-template-columns: repeat(6, 1fr); gap: 0;
+            position: relative;
+        }
+        .mg-process::before {
+            content: ''; position: absolute; top: 28px; left: 10%; right: 10%;
+            height: 2px; background: linear-gradient(90deg, var(--mg-gold), var(--mg-amber));
+            z-index: 0;
+        }
+        .mg-step {
+            text-align: center; padding: 0 12px; position: relative; z-index: 1;
+        }
+        .mg-step__num {
+            width: 56px; height: 56px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--mg-gold), var(--mg-amber));
+            color: var(--mg-white); font-size: 18px; font-weight: 800;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 18px; box-shadow: 0 8px 24px rgba(212,165,116,0.35);
+            font-family: 'Playfair Display', serif;
+        }
+        .mg-step h4 {
+            font-size: 14px; font-weight: 700; color: var(--mg-navy); margin-bottom: 6px;
+        }
+        .mg-step p {
+            font-size: 12px; color: var(--mg-mid); opacity: 0.65; line-height: 1.5;
+        }
+
+        /* ---- INDIA COLLEGES ---- */
+        .mg-colleges-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+        }
+        .mg-college {
+            background: var(--mg-white); border-radius: 12px;
+            border: 1px solid var(--mg-border); padding: 28px 22px;
+            text-align: center; transition: var(--mg-transition);
+        }
+        .mg-college:hover {
+            border-color: var(--mg-gold); box-shadow: var(--mg-shadow-lg); transform: translateY(-4px);
+        }
+        .mg-college h4 {
+            font-size: 14px; font-weight: 800; color: var(--mg-navy);
+            letter-spacing: 0.5px; margin-bottom: 8px;
+        }
+        .mg-college p { font-size: 13px; color: var(--mg-mid); opacity: 0.65; }
+
+        /* ---- CTA BANNER ---- */
+        .mg-cta {
+            background: linear-gradient(135deg, var(--mg-navy) 0%, var(--mg-dark) 100%);
+            padding: 96px 0; text-align: center; position: relative; overflow: hidden;
+        }
+        .mg-cta::before {
+            content: ''; position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(212,165,116,0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(212,165,116,0.05) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+        .mg-cta__inner { position: relative; z-index: 2; }
+        .mg-cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 44px); font-weight: 800;
+            color: var(--mg-white); margin-bottom: 14px;
+        }
+        .mg-cta p {
+            font-size: 17px; color: rgba(255,255,255,0.65); margin-bottom: 40px; font-weight: 300;
+        }
+        .mg-btn-primary {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--mg-gold); color: var(--mg-white);
+            padding: 15px 36px; border-radius: var(--mg-radius);
+            font-size: 15px; font-weight: 600; text-decoration: none;
+            transition: var(--mg-transition); letter-spacing: 0.3px;
+        }
+        .mg-btn-primary:hover {
+            background: var(--mg-amber); transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(212,165,116,0.4);
+        }
+
+        /* ---- FOOTER ---- */
+        .mg-footer { background: var(--mg-dark); color: var(--mg-white); }
+        .mg-footer__main {
+            max-width: 1240px; margin: 0 auto; padding: 72px 32px 48px;
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px;
+        }
+        .mg-footer__section h4 {
+            font-size: 13px; font-weight: 700; letter-spacing: 2px;
+            text-transform: uppercase; color: var(--mg-gold); margin-bottom: 20px;
+        }
+        .mg-footer__section p,
+        .mg-footer__section li {
+            font-size: 14px; color: rgba(255,255,255,0.58);
+            line-height: 1.6; margin-bottom: 8px; list-style: none;
+        }
+        .mg-footer__section a { color: rgba(255,255,255,0.58); text-decoration: none; transition: color 0.2s; }
+        .mg-footer__section a:hover { color: var(--mg-gold); }
+        .mg-footer__bottom {
+            border-top: 1px solid rgba(255,255,255,0.07);
+            padding: 20px 32px; max-width: 1240px; margin: 0 auto;
+            font-size: 13px; color: rgba(255,255,255,0.3); text-align: center;
+        }
+
+        /* ---- SCROLL REVEAL ---- */
+        .mg-reveal {
+            opacity: 0; transform: translateY(36px);
+            transition: opacity 0.7s cubic-bezier(0.25,0.46,0.45,0.94),
+                        transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+        }
+        .mg-reveal.mg-visible { opacity: 1; transform: translateY(0); }
+        .mg-reveal--d1 { transition-delay: 0.1s; }
+        .mg-reveal--d2 { transition-delay: 0.2s; }
+        .mg-reveal--d3 { transition-delay: 0.3s; }
+        .mg-reveal--d4 { transition-delay: 0.4s; }
+        .mg-reveal--d5 { transition-delay: 0.5s; }
+        .mg-reveal--d6 { transition-delay: 0.6s; }
+
+        /* ---- RESPONSIVE ---- */
+        @media (max-width: 1024px) {
+            .mg-dest-grid-2 { grid-template-columns: repeat(3, 1fr); }
+            .mg-process { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+            .mg-process::before { display: none; }
+        }
+        @media (max-width: 768px) {
+            .mg-nav__links { display: none; }
+            .mg-nav__toggle { display: block; }
+            .mg-section { padding: 64px 0; }
+            .mg-svc-grid { grid-template-columns: 1fr; }
+            .mg-svc-card__list { grid-template-columns: 1fr; }
+            .mg-dest-grid-2 { grid-template-columns: repeat(2, 1fr); }
+            .mg-process { grid-template-columns: repeat(2, 1fr); gap: 28px; }
+            .mg-colleges-grid { grid-template-columns: repeat(2, 1fr); }
+            .mg-footer__main { grid-template-columns: 1fr 1fr; gap: 32px; }
+        }
+        @media (max-width: 480px) {
+            .mg-wrap { padding: 0 20px; }
+            .mg-nav__inner { padding: 0 20px; }
+            .mg-page-hero__content { padding: 0 20px; }
+            .mg-dest-grid-2 { grid-template-columns: 1fr 1fr; }
+            .mg-process { grid-template-columns: 1fr 1fr; gap: 24px; }
+            .mg-colleges-grid { grid-template-columns: 1fr 1fr; }
+            .mg-footer__main { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="mg-root">
+
+    <!-- NAVBAR -->
+    <nav class="mg-nav">
+        <div class="mg-nav__inner">
+            <div class="mg-nav__brand">
+                <h1>MARGDARSAK</h1>
+                <p>Global Education &amp; Career Guidance</p>
+            </div>
+            <ul class="mg-nav__links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html" class="mg-active">Services</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="index.html#mg-contact" class="mg-nav__cta">Get Guidance</a></li>
+            </ul>
+            <button class="mg-nav__toggle" aria-label="Menu">☰</button>
+        </div>
+    </nav>
+
+    <!-- PAGE HERO -->
+    <section class="mg-page-hero">
+        <div class="mg-page-hero__grid"></div>
+        <div class="mg-page-hero__orb mg-page-hero__orb--1"></div>
+        <div class="mg-page-hero__orb mg-page-hero__orb--2"></div>
+        <div class="mg-page-hero__content">
+            <div class="mg-page-hero__eyebrow">What We Offer</div>
+            <h1>Our Comprehensive<br><span>Services</span></h1>
+            <p>Complete guidance for every step of your educational journey — from career counselling to post-admission support.</p>
+        </div>
+    </section>
+
+    <!-- CORE SERVICES -->
+    <section class="mg-section">
+        <div class="mg-wrap">
+            <div class="mg-section-header--center mg-reveal">
+                <span class="mg-section-label">Core Services</span>
+                <h2 class="mg-section-title">Everything You Need, In One Place</h2>
+                <p class="mg-section-sub mg-section-sub--center">Our experts handle every aspect of your admission journey — so you can focus on your future.</p>
+            </div>
+
+            <div class="mg-svc-grid">
+                <div class="mg-svc-card mg-reveal mg-reveal--d1">
+                    <span class="mg-svc-card__icon">🎯</span>
+                    <h3>Personalized Career Counseling</h3>
+                    <p class="mg-svc-card__desc">Our expert counselors assess your skills, interests, and career aspirations to provide tailored guidance aligned with your goals.</p>
+                    <ul class="mg-svc-card__list">
+                        <li>Aptitude & interest assessment</li>
+                        <li>Career path exploration</li>
+                        <li>One-on-one counseling sessions</li>
+                        <li>Skills evaluation & planning</li>
+                    </ul>
+                </div>
+
+                <div class="mg-svc-card mg-reveal mg-reveal--d2">
+                    <span class="mg-svc-card__icon">🏆</span>
+                    <h3>Course & College Selection</h3>
+                    <p class="mg-svc-card__desc">Access curated information about India's top colleges and prestigious institutions abroad, matched precisely to your profile.</p>
+                    <ul class="mg-svc-card__list">
+                        <li>Top college recommendations</li>
+                        <li>Program-specific guidance</li>
+                        <li>Comparative analysis</li>
+                        <li>International accreditation</li>
+                    </ul>
+                </div>
+
+                <div class="mg-svc-card mg-reveal mg-reveal--d1">
+                    <span class="mg-svc-card__icon">📋</span>
+                    <h3>Application & Documentation</h3>
+                    <p class="mg-svc-card__desc">We handle all paperwork and documentation to ensure your applications are complete, accurate, and compelling.</p>
+                    <ul class="mg-svc-card__list">
+                        <li>Form filling assistance</li>
+                        <li>Document preparation</li>
+                        <li>SOP writing support</li>
+                        <li>Portfolio development</li>
+                    </ul>
+                </div>
+
+                <div class="mg-svc-card mg-reveal mg-reveal--d2">
+                    <span class="mg-svc-card__icon">✅</span>
+                    <h3>Admission Till Confirmation</h3>
+                    <p class="mg-svc-card__desc">From submission to final confirmation, we track your application and guide you through every step of the process.</p>
+                    <ul class="mg-svc-card__list">
+                        <li>Application tracking</li>
+                        <li>Status updates</li>
+                        <li>Offer letter management</li>
+                        <li>Confirmation assistance</li>
+                    </ul>
+                </div>
+
+                <div class="mg-svc-card mg-reveal mg-reveal--d1">
+                    <span class="mg-svc-card__icon">🎤</span>
+                    <h3>College Interview Preparation</h3>
+                    <p class="mg-svc-card__desc">Mock interviews, question practice, and confidence building to help you ace every college interview.</p>
+                    <ul class="mg-svc-card__list">
+                        <li>Mock interview sessions</li>
+                        <li>Common question prep</li>
+                        <li>Video interview training</li>
+                        <li>Communication coaching</li>
+                    </ul>
+                </div>
+
+                <div class="mg-svc-card mg-reveal mg-reveal--d2">
+                    <span class="mg-svc-card__icon">💰</span>
+                    <h3>Scholarship & Financial Guidance</h3>
+                    <p class="mg-svc-card__desc">Explore funding opportunities and financial aid options to make education affordable and accessible for all.</p>
+                    <ul class="mg-svc-card__list">
+                        <li>Scholarship identification</li>
+                        <li>Financial aid application</li>
+                        <li>Budget planning</li>
+                        <li>Loan guidance & options</li>
+                    </ul>
+                </div>
+
+                <div class="mg-svc-card mg-reveal mg-reveal--d1">
+                    <span class="mg-svc-card__icon">✈️</span>
+                    <h3>Visa & Pre-Departure Assistance</h3>
+                    <p class="mg-svc-card__desc">Complete support for visa applications, documentation, and preparation for your move to a new country.</p>
+                    <ul class="mg-svc-card__list">
+                        <li>Visa application guidance</li>
+                        <li>Document checklist</li>
+                        <li>Interview preparation</li>
+                        <li>Pre-departure orientation</li>
+                    </ul>
+                </div>
+
+                <div class="mg-svc-card mg-reveal mg-reveal--d2">
+                    <span class="mg-svc-card__icon">🤝</span>
+                    <h3>Post-Admission Support</h3>
+                    <p class="mg-svc-card__desc">Our commitment doesn't end at admission. We provide ongoing support to ensure a smooth transition and long-term success.</p>
+                    <ul class="mg-svc-card__list">
+                        <li>Accommodation assistance</li>
+                        <li>Arrival guidance</li>
+                        <li>University integration</li>
+                        <li>Academic counseling</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STUDY ABROAD DESTINATIONS -->
+    <section class="mg-section mg-section--alt">
+        <div class="mg-wrap">
+            <div class="mg-section-header--center mg-reveal">
+                <span class="mg-section-label">International</span>
+                <h2 class="mg-section-title">Study Abroad Programs</h2>
+                <p class="mg-section-sub mg-section-sub--center">World-class education in top European destinations — with full documentation and visa support.</p>
+            </div>
+            <div class="mg-dest-grid-2">
+                <div class="mg-dest-2 mg-reveal mg-reveal--d1">
+                    <span class="mg-dest-2__flag">🇩🇪</span>
+                    <div class="mg-dest-2__name">Germany</div>
+                    <div class="mg-dest-2__desc">World-class engineering & research with low tuition and excellent career prospects</div>
+                </div>
+                <div class="mg-dest-2 mg-reveal mg-reveal--d2">
+                    <span class="mg-dest-2__flag">🇵🇱</span>
+                    <div class="mg-dest-2__name">Poland</div>
+                    <div class="mg-dest-2__desc">Affordable quality European education with modern facilities and industry links</div>
+                </div>
+                <div class="mg-dest-2 mg-reveal mg-reveal--d3">
+                    <span class="mg-dest-2__flag">🇮🇹</span>
+                    <div class="mg-dest-2__name">Italy</div>
+                    <div class="mg-dest-2__desc">Rich cultural heritage with quality higher education in historic institutions</div>
+                </div>
+                <div class="mg-dest-2 mg-reveal mg-reveal--d4">
+                    <span class="mg-dest-2__flag">🇲🇹</span>
+                    <div class="mg-dest-2__name">Malta</div>
+                    <div class="mg-dest-2__desc">English-speaking island nation with high-quality education and excellent lifestyle</div>
+                </div>
+                <div class="mg-dest-2 mg-reveal mg-reveal--d5">
+                    <span class="mg-dest-2__flag">🇱🇻</span>
+                    <div class="mg-dest-2__name">Latvia</div>
+                    <div class="mg-dest-2__desc">Modern European education at competitive costs with strong academic standards</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MBBS ABROAD -->
+    <section class="mg-section">
+        <div class="mg-wrap">
+            <div class="mg-section-header--center mg-reveal">
+                <span class="mg-section-label">Medical</span>
+                <h2 class="mg-section-title">MBBS Programs Abroad</h2>
+                <p class="mg-section-sub mg-section-sub--center">Pursue your medical degree with world-class training at NMC-approved universities.</p>
+            </div>
+            <div class="mg-dest-grid-2" style="grid-template-columns: repeat(5,1fr)">
+                <div class="mg-dest-2 mg-reveal mg-reveal--d1">
+                    <span class="mg-dest-2__flag">🇷🇺</span>
+                    <div class="mg-dest-2__name">Russia</div>
+                    <div class="mg-dest-2__desc">Premier medical education with modern facilities & strong international recognition</div>
+                </div>
+                <div class="mg-dest-2 mg-reveal mg-reveal--d2">
+                    <span class="mg-dest-2__flag">🇬🇪</span>
+                    <div class="mg-dest-2__name">Georgia</div>
+                    <div class="mg-dest-2__desc">High-quality medical programs with practical training and affordable costs</div>
+                </div>
+                <div class="mg-dest-2 mg-reveal mg-reveal--d3">
+                    <span class="mg-dest-2__flag">🇺🇿</span>
+                    <div class="mg-dest-2__name">Uzbekistan</div>
+                    <div class="mg-dest-2__desc">Comprehensive medical education with hands-on hospital experience</div>
+                </div>
+                <div class="mg-dest-2 mg-reveal mg-reveal--d4">
+                    <span class="mg-dest-2__flag">🇰🇬</span>
+                    <div class="mg-dest-2__name">Kyrgyzstan</div>
+                    <div class="mg-dest-2__desc">Quality programs with strong focus on clinical practice and research</div>
+                </div>
+                <div class="mg-dest-2 mg-reveal mg-reveal--d5">
+                    <span class="mg-dest-2__flag">🇰🇿</span>
+                    <div class="mg-dest-2__name">Kazakhstan</div>
+                    <div class="mg-dest-2__desc">Modern medical education meeting international standards with advanced labs</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INDIA COLLEGES -->
+    <section class="mg-section mg-section--alt">
+        <div class="mg-wrap">
+            <div class="mg-section-header--center mg-reveal">
+                <span class="mg-section-label">Domestic</span>
+                <h2 class="mg-section-title">Top India Colleges</h2>
+                <p class="mg-section-sub mg-section-sub--center">Gateway to India's premier educational institutions — curated partnerships for quality admissions.</p>
+            </div>
+            <div class="mg-colleges-grid">
+                <div class="mg-college mg-reveal mg-reveal--d1">
+                    <h4>GNIOT</h4>
+                    <p>Greater Noida Institute of Technology</p>
+                </div>
+                <div class="mg-college mg-reveal mg-reveal--d2">
+                    <h4>TULA'S INSTITUTE</h4>
+                    <p>The Engineering & Management College</p>
+                </div>
+                <div class="mg-college mg-reveal mg-reveal--d3">
+                    <h4>DOON BUSINESS SCHOOL</h4>
+                    <p>Dehradun</p>
+                </div>
+                <div class="mg-college mg-reveal mg-reveal--d4">
+                    <h4>TS MISHRA UNIVERSITY</h4>
+                    <p>Lucknow</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS STEPS -->
+    <section class="mg-section">
+        <div class="mg-wrap">
+            <div class="mg-section-header--center mg-reveal">
+                <span class="mg-section-label">How It Works</span>
+                <h2 class="mg-section-title">Our Service Journey</h2>
+                <p class="mg-section-sub mg-section-sub--center" style="margin-bottom:64px">Six clear steps from first consultation to long-term success.</p>
+            </div>
+            <div class="mg-process mg-reveal">
+                <div class="mg-step">
+                    <div class="mg-step__num">1</div>
+                    <h4>Counseling</h4>
+                    <p>In-depth assessment of your profile and goals</p>
+                </div>
+                <div class="mg-step">
+                    <div class="mg-step__num">2</div>
+                    <h4>Selection</h4>
+                    <p>Choose best-fit courses and colleges</p>
+                </div>
+                <div class="mg-step">
+                    <div class="mg-step__num">3</div>
+                    <h4>Application</h4>
+                    <p>Complete documentation & submission</p>
+                </div>
+                <div class="mg-step">
+                    <div class="mg-step__num">4</div>
+                    <h4>Interview</h4>
+                    <p>Prepare & ace your interview</p>
+                </div>
+                <div class="mg-step">
+                    <div class="mg-step__num">5</div>
+                    <h4>Admission</h4>
+                    <p>Secure your admission offer</p>
+                </div>
+                <div class="mg-step">
+                    <div class="mg-step__num">6</div>
+                    <h4>Support</h4>
+                    <p>Ongoing guidance & assistance</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="mg-cta">
+        <div class="mg-wrap">
+            <div class="mg-cta__inner mg-reveal">
+                <h2>Ready to Get Started?</h2>
+                <p>Connect with our experts for a free consultation today.</p>
+                <a href="index.html#mg-contact" class="mg-btn-primary">Get Free Consultation →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="mg-footer">
+        <div class="mg-footer__main">
+            <div class="mg-footer__section">
+                <h4>Contact Us</h4>
+                <p>📱 +91-8850561677</p>
+                <p>📱 +91-9336373529</p>
+                <p>📧 margdarsakeducation@gmail.com</p>
+            </div>
+            <div class="mg-footer__section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </div>
+            <div class="mg-footer__section">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Career Counseling</a></li>
+                    <li><a href="#">Visa Support</a></li>
+                    <li><a href="#">Scholarship Guidance</a></li>
+                    <li><a href="#">Interview Prep</a></li>
+                </ul>
+            </div>
+            <div class="mg-footer__section">
+                <h4>Follow Us</h4>
+                <p>Connect with us on social media for updates and tips on education abroad.</p>
+            </div>
+        </div>
+        <div class="mg-footer__bottom">
+            <p>&copy; 2024 Margdarsak. All rights reserved. | Your Dream. Our Guidance. Your Success.</p>
+        </div>
+    </footer>
+
+</div><!-- /.mg-root -->
+
+<script>
+/* Scroll Reveal */
+const ro = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('mg-visible'); ro.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.mg-reveal').forEach(el => ro.observe(el));
+
+/* Mobile Nav */
+const toggle = document.querySelector('.mg-nav__toggle');
+const links  = document.querySelector('.mg-nav__links');
+if (toggle && links) {
+    toggle.addEventListener('click', () => {
+        const open = links.style.display === 'flex';
+        links.style.cssText = open ? '' : 'display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:#fff;padding:20px 32px;box-shadow:0 8px 24px rgba(0,0,0,0.1);gap:16px;z-index:999;';
+    });
+}
+</script>
+</body>
+</html>

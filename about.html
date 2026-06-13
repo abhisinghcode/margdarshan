@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Margdarsak - Education & Career Guidance</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a3a52;
+            --secondary: #d4a574;
+            --accent: #f39c12;
+            --light: #f8f9fa;
+            --text: #2c3e50;
+            --white: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background: var(--white);
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            height: 50px;
+            width: auto;
+        }
+
+        .logo-text h1 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo-text p {
+            font-size: 11px;
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary) 0%, #0f2438 100%);
+            color: var(--white);
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: rgba(212, 165, 116, 0.1);
+            border-radius: 50%;
+        }
+
+        .hero-section h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .hero-section p {
+            font-size: 20px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+            animation: slideDown 0.8s ease-out 0.2s backwards;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary) 0%, #0f2438 100%);
+            color: var(--white);
+            padding: 40px 20px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(26, 58, 82, 0.3);
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* About Content */
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 50px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+
+        /* About Grid */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+
+        .about-content h2 {
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+            opacity: 0.8;
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+            padding: 30px;
+            border-radius: 12px;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 80px;
+            text-align: center;
+        }
+
+        /* Why We Section */
+        .why-section {
+            background: var(--light);
+            padding: 80px 20px;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .why-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--secondary);
+        }
+
+        .why-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .why-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .why-card h3 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .why-card p {
+            font-size: 14px;
+            opacity: 0.7;
+            line-height: 1.6;
+        }
+
+        /* Values Section */
+        .values-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .value-card {
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.1) 0%, rgba(243, 156, 18, 0.05) 100%);
+            padding: 40px;
+            border-radius: 12px;
+            border-left: 6px solid var(--secondary);
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateX(10px);
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.2) 0%, rgba(243, 156, 18, 0.1) 100%);
+        }
+
+        .value-card h3 {
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .value-card p {
+            line-height: 1.8;
+            opacity: 0.8;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 80px auto 0;
+            padding: 0 20px;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 20px;
+            padding: 25px;
+            background: var(--light);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            background: var(--white);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            font-size: 30px;
+            min-width: 40px;
+        }
+
+        .feature-content h4 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .feature-content p {
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        /* Team Section */
+        .team-section {
+            background: var(--light);
+            padding: 80px 20px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 60px auto;
+        }
+
+        .team-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .team-image {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: var(--white);
+        }
+
+        .team-info {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .team-info h4 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+
+        .team-info p {
+            font-size: 13px;
+            opacity: 0.7;
+            color: var(--secondary);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, #0f2438 100%);
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--white);
+            padding: 16px 40px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .cta-button:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(212, 165, 116, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 60px 20px 20px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .footer-section p, .footer-section a {
+            font-size: 14px;
+            opacity: 0.8;
+            display: block;
+            margin-bottom: 8px;
+            text-decoration: none;
+            color: var(--white);
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            opacity: 0.7;
+            font-size: 13px;
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-up {
+            animation: fadeUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .about-grid, .values-grid, .team-grid, .why-grid, .stats-section, .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-section h1 {
+                font-size: 32px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .about-content h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-section">
+                <img src="logo.png" alt="Margdarsak" class="logo">
+                <div class="logo-text">
+                    <h1>MARGDARSAK</h1>
+                    <p>Global Education Guidance</p>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="about.html" style="color: var(--secondary);">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero-section">
+        <h1>About Margdarsak</h1>
+        <p>Empowering Students. Guiding Futures. Transforming Lives.</p>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-section">
+        <div class="stat-card fade-up">
+            <div class="stat-number">500+</div>
+            <div class="stat-label">Students Guided</div>
+        </div>
+        <div class="stat-card fade-up" style="animation-delay: 0.1s;">
+            <div class="stat-number">20+</div>
+            <div class="stat-label">Countries</div>
+        </div>
+        <div class="stat-card fade-up" style="animation-delay: 0.2s;">
+            <div class="stat-number">95%</div>
+            <div class="stat-label">Success Rate</div>
+        </div>
+        <div class="stat-card fade-up" style="animation-delay: 0.3s;">
+            <div class="stat-number">100+</div>
+            <div class="stat-label">Partner Colleges</div>
+        </div>
+    </section>
+
+    <!-- About Content -->
+    <div class="about-container">
+        <div class="about-grid fade-up">
+            <div class="about-content">
+                <h2>Who We Are</h2>
+                <p>
+                    Margdarsak is a premier education and career guidance consultancy dedicated to transforming 
+                    educational dreams into reality. With over a decade of experience, we've guided more than 500 
+                    students to top institutions across India and 20+ countries worldwide.
+                </p>
+                <p>
+                    We believe every student's journey is unique. Our personalized approach combines deep market knowledge, 
+                    institutional partnerships, and genuine mentorship to create success stories that last a lifetime.
+                </p>
+            </div>
+            <div class="about-image">
+                📚✨
+            </div>
+        </div>
+
+        <!-- Why Section -->
+        <h2 class="section-title">Why Students Choose Us</h2>
+        <div class="why-grid">
+            <div class="why-card fade-up">
+                <div class="why-icon">🎯</div>
+                <h3>Expert Guidance</h3>
+                <p>Experienced counselors with deep knowledge of global education systems</p>
+            </div>
+            <div class="why-card fade-up" style="animation-delay: 0.1s;">
+                <div class="why-icon">🌍</div>
+                <h3>Global Reach</h3>
+                <p>Partnerships with 100+ institutions across 20+ countries</p>
+            </div>
+            <div class="why-card fade-up" style="animation-delay: 0.2s;">
+                <div class="why-icon">✅</div>
+                <h3>Proven Results</h3>
+                <p>95% success rate with transparent, ethical guidance</p>
+            </div>
+            <div class="why-card fade-up" style="animation-delay: 0.3s;">
+                <div class="why-icon">🤝</div>
+                <h3>Lifetime Support</h3>
+                <p>Assistance doesn't end at admission - we're with you always</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Values Section -->
+    <section class="values-section">
+        <h2 class="section-title">Our Core Values</h2>
+        <div class="values-grid">
+            <div class="value-card fade-up">
+                <h3>🎓 Vision</h3>
+                <p>To empower students with accurate information and meaningful opportunities that enable academic excellence and long-term career success globally.</p>
+            </div>
+            <div class="value-card fade-up" style="animation-delay: 0.1s;">
+                <h3>💡 Mission</h3>
+                <p>Simplifying the educational journey by providing personalized, transparent guidance that transforms aspirations into achievements.</p>
+            </div>
+            <div class="value-card fade-up" style="animation-delay: 0.2s;">
+                <h3>❤️ Commitment</h3>
+                <p>Honesty, transparency, and student success are at the heart of everything we do. Your dream is our responsibility.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section style="background: var(--light); padding: 80px 20px;">
+        <h2 class="section-title">What We Offer</h2>
+        <div class="features-grid">
+            <div class="feature-item fade-up">
+                <div class="feature-icon">💼</div>
+                <div class="feature-content">
+                    <h4>Career Counseling</h4>
+                    <p>Personalized assessment & guidance</p>
+                </div>
+            </div>
+            <div class="feature-item fade-up" style="animation-delay: 0.05s;">
+                <div class="feature-icon">📚</div>
+                <div class="feature-content">
+                    <h4>Course Selection</h4>
+                    <p>Best-fit program recommendations</p>
+                </div>
+            </div>
+            <div class="feature-item fade-up" style="animation-delay: 0.1s;">
+                <div class="feature-icon">📝</div>
+                <div class="feature-content">
+                    <h4>Documentation</h4>
+                    <p>Complete application support</p>
+                </div>
+            </div>
+            <div class="feature-item fade-up" style="animation-delay: 0.15s;">
+                <div class="feature-icon">🎤</div>
+                <div class="feature-content">
+                    <h4>Interview Prep</h4>
+                    <p>Mock interviews & coaching</p>
+                </div>
+            </div>
+            <div class="feature-item fade-up" style="animation-delay: 0.2s;">
+                <div class="feature-icon">✈️</div>
+                <div class="feature-content">
+                    <h4>Visa Assistance</h4>
+                    <p>Complete visa guidance</p>
+                </div>
+            </div>
+            <div class="feature-item fade-up" style="animation-delay: 0.25s;">
+                <div class="feature-icon">🎓</div>
+                <div class="feature-content">
+                    <h4>Post-Admission</h4>
+                    <p>Ongoing support & mentoring</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <h2 class="section-title">Our Expert Team</h2>
+        <div class="team-grid">
+            <div class="team-card fade-up">
+                <div class="team-image">👨‍🎓</div>
+                <div class="team-info">
+                    <h4>Career Counselors</h4>
+                    <p>10+ years experience in education guidance</p>
+                </div>
+            </div>
+            <div class="team-card fade-up" style="animation-delay: 0.1s;">
+                <div class="team-image">👩‍💼</div>
+                <div class="team-info">
+                    <h4>Admission Specialists</h4>
+                    <p>Expert knowledge of global institutions</p>
+                </div>
+            </div>
+            <div class="team-card fade-up" style="animation-delay: 0.2s;">
+                <div class="team-image">🌍</div>
+                <div class="team-info">
+                    <h4>International Experts</h4>
+                    <p>Visa & relocation specialists</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Ready to Begin Your Journey?</h2>
+        <p>Let our experts guide you to your dream institution</p>
+        <a href="index.html#contact-form" class="cta-button">Get Started Today</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <p>📱 +91-8850561677</p>
+                <p>📱 +91-9336373529</p>
+                <p>📧 margdarsakeducation@gmail.com</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="courses.html">Courses</a>
+                <a href="about.html">About</a>
+            </div>
+            <div class="footer-section">
+                <h4>Services</h4>
+                <a href="#">Career Counseling</a>
+                <a href="#">Visa Support</a>
+                <a href="#">Scholarship Guidance</a>
+                <a href="#">Interview Prep</a>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <p>Connect with us on social media</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Margdarsak. Your Dream. Our Guidance. Your Success.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Fade up animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.animation = 'fadeUp 0.8s ease-out';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Counter animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            counters.forEach(counter => {
+                const text = counter.textContent;
+                const number = parseInt(text);
+                if (!isNaN(number)) {
+                    let current = 0;
+                    const increment = number / 30;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= number) {
+                            counter.textContent = text;
+                            clearInterval(timer);
+                        } else {
+                            counter.textContent = Math.floor(current) + '+';
+                        }
+                    }, 50);
+                }
+            });
+        }
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        });
+
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) statsObserver.observe(statsSection);
+    </script>
+</body>
+</html>
